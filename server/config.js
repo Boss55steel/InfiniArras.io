@@ -591,3 +591,13 @@ module.exports = {
     // Room setup
     room_setup: ['room_default'],
 }
+// --- Render overrides (only run on Render; your localhost setup is unchanged) ---
+if (process.env.RENDER) {
+    const keep = process.env.KEEP_ID || 'lq'; // id of the ONE server to run
+    process.on('uncaughtException', err => console.error('[uncaught]', err && err.message)); // keep running if a broken tank definition throws
+    module.exports.host = process.env.RENDER_EXTERNAL_HOSTNAME;
+    module.exports.port = Number(process.env.PORT) || 10000;
+    module.exports.servers = module.exports.servers
+        .filter(s => s.id === keep)
+        .map(s => ({ ...s, share_client_server: true }));
+}
