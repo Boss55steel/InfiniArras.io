@@ -16,8 +16,8 @@ class socketManager {
         this.playersReceived = [];
         this.bans = [];
         // Import permissions
-        for (let entry of require("../permissions.js")) {
-            this.permissionsDict[entry.key] = entry;
+        for (let entry of require("../../permissions.js")) {
+            if (entry.key) this.permissionsDict[entry.key] = entry;
         }
     };
 
