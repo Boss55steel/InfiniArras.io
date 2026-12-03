@@ -1,0 +1,57 @@
+# Query: ./Game/
+# ContextLines: 1
+
+23 results - 3 files
+
+server/Game.js:
+    7  
+    8: let { socketManager } = require("./Game/network/sockets.js");
+    9: let { LagLogger } = require("./Game/debug/lagLogger.js");
+   10: let { speedcheckloop } = require("./Game/debug/speedLoop.js");
+   11: let { gameHandler } = require("./Game/index.js");
+   12: let { gamemodeManager } = require("./Game/gamemodeManager.js");
+   13  
+
+  258              for (let gamemode of this.gamemode) {
+  259:                 let mode = require(`./Game/gamemodes/config/${gamemode}.js`);
+  260                  for (let key in mode) {
+
+  305                      let instance = Config.server_travel[i];
+  306:                     this.serverTravelHandler[i] = new (require("./Game/addons/serverTravel.js").serverTravelHandler)(instance, instance.portal_properties.spawn_chance, instance.portal_properties.color);
+  307                      setInterval(() => {
+
+  456              // ... get the current setup
+  457:             this.currentRoom = require(`./Game/roomSetup/rooms/${filename}.js`);
+  458              Config.roomHeight = this.currentRoom.length;
+
+server/lib/definitions/combined.js:
+  61          if (Config.startup_logs && log) console.log("Loading game addons...");
+  62:         if (includeGameAddons) this.loadAddons(path.join(__dirname, "../../Game/addons"), log, "game addon");
+  63  
+
+server/loaders/loader.js:
+   6      "../miscFiles/color.js", // Color manager that manages the entities's color.
+   7:     "../Game/debug/lagLogger.js", // Lag Logger.
+   8:     "../Game/debug/logs.js", // Logs.
+   9:     "../Game/entities/subFunctions.js", // This helps keeping the entities work.
+  10      // Controllers
+
+  12      // Entities
+  13:     "../Game/entities/vector.js", // Define a vector. Required By Entity.js.
+  14:     "../Game/entities/skills.js", // Define skills. Required By Entity.js.
+  15:     "../Game/entities/gun.js", // Define gun to make guns to work. Required By Entity.js.
+  16:     "../Game/entities/healthType.js", // Define health to make healths work when a entity got hit, or regenerated. Required By Entity.js.
+  17:     "../Game/entities/antiNaN.js", // This file prevents NaN to entities.
+  18:     "../Game/entities/turretEntity.js", // The Entity constructer for turrets. Required By Entity.js.
+  19:     "../Game/entities/propEntity.js", // This file create prop entities, Its actually a turret entity but its decorative only. Required By Entity.js.
+  20:     "../Game/entities/bulletEntity.js", // The Entity constructor but with heavy limitations.
+  21:     "../Game/entities/entity.js", // The actual Entity constructor.
+  22      // Definitions
+
+  37      path = require("path"),
+  38:     groups = fs.readdirSync(path.resolve(__dirname, "../Game/roomSetup/tiles/")),
+  39      loadRooms = (log = false) => {
+
+  43              if (Config.startup_logs && log) console.log(`Loading tile file: ${filename}`);
+  44:             require("../Game/roomSetup/tiles/" + filename);
+  45          }
